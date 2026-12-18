@@ -9,13 +9,14 @@ class SoundEngine {
   private master: GainNode | null = null;
   private noiseBuffer: AudioBuffer | null = null;
   private lastScrollAt = 0;
-  public enabled = false;
+  public enabled = true;
   public recruiterMode = false;
 
   public loadPreference(): boolean {
-    if (typeof window === "undefined") return false;
+    if (typeof window === "undefined") return true;
     const saved = window.localStorage.getItem(STORAGE_KEY);
-    this.enabled = saved === "on";
+    // Default ON on first visit; only muted if user explicitly turned it off
+    this.enabled = saved !== "off";
     return this.enabled;
   }
 
@@ -282,6 +283,47 @@ class SoundEngine {
   public playKonamiFanfare() {
     const seq = [523.25, 523.25, 659.25, 783.99, 659.25, 1046.5];
     seq.forEach((f, i) => this.tone(f, 0.14, "square", 0.22, i * 0.13));
+  }
+
+  public playAskOpen() {
+    this.tone(440, 0.06, "sine", 0.22, 0);
+    this.tone(659.25, 0.09, "sine", 0.24, 0.05);
+  }
+
+  public playReplaySweep() {
+    [587.33, 440, 329.63, 440].forEach((f, i) =>
+      this.tone(f, 0.05, "triangle", 0.2, i * 0.04)
+    );
+  }
+
+  public playThemeToggle(toDark: boolean) {
+    if (toDark) {
+      this.tone(360, 0.04, "triangle", 0.24, 0);
+      this.tone(240, 0.06, "triangle", 0.22, 0.035);
+    } else {
+      this.tone(260, 0.04, "triangle", 0.24, 0);
+      this.tone(420, 0.06, "triangle", 0.22, 0.035);
+    }
+  }
+
+  public playRecruiterChime() {
+    this.tone(523.25, 0.05, "sine", 0.2, 0);
+    this.tone(783.99, 0.08, "sine", 0.22, 0.045);
+  }
+
+  public playOutboundLink() {
+    this.tone(480, 0.04, "sine", 0.18, 0);
+    this.tone(720, 0.06, "sine", 0.2, 0.035);
+  }
+
+  public playClosePop() {
+    this.tone(340, 0.04, "sine", 0.2, 0);
+    this.tone(210, 0.05, "sine", 0.16, 0.03);
+  }
+
+  public playPageTransition() {
+    this.noiseBurst(0.04, 1800, 0.18, 0);
+    this.tone(523.25, 0.07, "triangle", 0.2, 0.02);
   }
 }
 

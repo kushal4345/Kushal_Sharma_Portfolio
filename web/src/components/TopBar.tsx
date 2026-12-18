@@ -4,6 +4,7 @@ import React from "react";
 import Link from "next/link";
 import { useTheme } from "./ThemeProvider";
 import { PORTFOLIO_CONTENT } from "@/data/content";
+import { sound } from "@/lib/sound";
 
 interface TopBarProps {
   runState: "running" | "complete";
@@ -57,7 +58,10 @@ export function TopBar({
       >
         <button
           type="button"
-          onClick={onOpenAsk}
+          onClick={() => {
+            sound.playAskOpen();
+            onOpenAsk();
+          }}
           className="border border-[var(--amber)] bg-[var(--surface)] px-2.5 py-1 text-[11px] font-medium text-[var(--amber)] transition-colors hover:bg-[var(--amber)] hover:text-[#0B0B0A] cursor-pointer"
         >
           Ask Kushal
@@ -65,16 +69,22 @@ export function TopBar({
 
         <button
           type="button"
-          onClick={onOpenPaletteHint}
+          onClick={() => {
+            sound.playMechanicalKey();
+            onOpenPaletteHint?.();
+          }}
           className="inline-flex items-center gap-1 border border-[var(--border-strong)] bg-[var(--bg)] px-2 py-1 text-[11px] font-medium text-[var(--text)] transition-colors hover:border-[var(--amber)] hover:text-[var(--amber)] cursor-pointer"
-          title="Command Palette (coming in Phase 5)"
+          title="Command Palette (Ctrl/Cmd+K)"
         >
           <kbd className="font-mono text-[11px]">⌘K</kbd>
         </button>
 
         <button
           type="button"
-          onClick={onReplay}
+          onClick={() => {
+            sound.playReplaySweep();
+            onReplay();
+          }}
           className="border border-[var(--border)] bg-[var(--bg)] px-2.5 py-1 text-[11px] text-[var(--text-muted)] transition-colors hover:border-[var(--amber)] hover:text-[var(--amber)] cursor-pointer"
           title="Replay agent orchestration run"
         >
@@ -104,21 +114,27 @@ export function TopBar({
 
         <button
           type="button"
-          onClick={onToggleRecruiterMode}
+          onClick={() => {
+            sound.playRecruiterChime();
+            onToggleRecruiterMode();
+          }}
           aria-pressed={recruiterMode}
           className={`border px-2.5 py-1 text-[11px] transition-colors cursor-pointer ${
             recruiterMode
               ? "border-[var(--amber)] bg-[var(--amber)] font-semibold text-[#0B0B0A]"
               : "border-[var(--border)] bg-[var(--bg)] text-[var(--text-muted)] hover:border-[var(--amber)] hover:text-[var(--text)]"
           }`}
-          title="Collapse to 5 key facts and direct contact links (no sound or jokes)"
+          title="Collapse to 5 key facts and direct contact links"
         >
           {recruiterMode ? "Recruiter mode: ON" : "Recruiter mode"}
         </button>
 
         <button
           type="button"
-          onClick={toggleTheme}
+          onClick={() => {
+            sound.playThemeToggle(theme === "light");
+            toggleTheme();
+          }}
           className="border border-[var(--border)] bg-[var(--bg)] px-2.5 py-1 text-[11px] text-[var(--text-muted)] transition-colors hover:border-[var(--text-muted)] hover:text-[var(--text)] cursor-pointer"
           title="Switch between Paper Incident Report (light) and Operations Room (dark)"
         >
@@ -129,6 +145,7 @@ export function TopBar({
           href={PORTFOLIO_CONTENT.profile.links.github}
           target="_blank"
           rel="noreferrer"
+          onClick={() => sound.playOutboundLink()}
           className="border border-[var(--border)] bg-[var(--bg)] px-2.5 py-1 text-[11px] text-[var(--text)] transition-colors hover:border-[var(--amber)] hover:text-[var(--amber)]"
         >
           GitHub ↗
@@ -137,6 +154,7 @@ export function TopBar({
         <a
           href={PORTFOLIO_CONTENT.profile.links.resumePdf}
           download="Kushal_Sharma_Resume.pdf"
+          onClick={() => sound.playKaChunk()}
           className="border border-[var(--border)] bg-[var(--bg)] px-2.5 py-1 text-[11px] text-[var(--text)] transition-colors hover:border-[var(--amber)] hover:text-[var(--amber)]"
         >
           Resume.pdf ↓
@@ -144,6 +162,7 @@ export function TopBar({
 
         <Link
           href="/readable"
+          onClick={() => sound.playPageTransition()}
           className="border border-[var(--amber)] bg-[var(--amber-dim)] px-3 py-1 text-[11px] font-medium text-[var(--amber)] transition-colors hover:bg-[var(--amber)] hover:text-[#0B0B0A]"
         >
           Skip to readable version →

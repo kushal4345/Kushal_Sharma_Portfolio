@@ -19,7 +19,7 @@ export function RecruiterModeView({ onExit }: { onExit: () => void }) {
       <div className="flex flex-wrap items-baseline justify-between gap-3 border-b border-[var(--border)] pb-4">
         <div>
           <div className="text-[10px] uppercase tracking-widest text-[var(--amber)]">
-            RECRUITER MODE // NO SOUND · NO DISTRACTIONS
+            RECRUITER BRIEF
           </div>
           <h1 className="mt-1 font-human text-4xl italic text-[var(--text)]">
             {profile.name}

@@ -212,7 +212,10 @@ export function CaseFileDrawer({
 
               <button
                 type="button"
-                onClick={onClose}
+                onClick={() => {
+                  sound.playClosePop();
+                  onClose();
+                }}
                 className="shrink-0 cursor-pointer border border-[var(--border-strong)] bg-[var(--surface)] px-2.5 py-1 text-[11px] text-[var(--text)] hover:border-[var(--amber)] hover:text-[var(--amber)]"
               >
                 ESC / CLOSE

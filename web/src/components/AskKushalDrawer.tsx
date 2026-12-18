@@ -259,7 +259,10 @@ export function AskKushalDrawer({
               </div>
               <button
                 type="button"
-                onClick={onClose}
+                onClick={() => {
+                  sound.playClosePop();
+                  onClose();
+                }}
                 className="cursor-pointer border border-[var(--border-strong)] bg-[var(--surface)] px-2.5 py-1 text-[11px] hover:border-[var(--amber)] hover:text-[var(--amber)]"
               >
                 ESC / CLOSE
