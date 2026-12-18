@@ -8,7 +8,7 @@
 # Open Source & Community
 - **Express.js:** Contributed to Express.js documentation, improving clarity on routing, middleware behavior, and practical examples for backend developers.
 - **AsyncAPI:** Contributed to AsyncAPI specifications, tooling, and community documentation supporting asynchronous, message-driven architectures.
-- **Community Role:** Microsoft Learn Student Ambassador (MLSA).
+- **Community Role:** Microsoft Learn Student Ambassador (MLSA) — mentoring student developers, hosting technical sessions on cloud, AI agents, and backend engineering, and building campus developer communities.
 
 # Skills (Grouped by Layer)
 - **Languages:** Java, Python, JavaScript, SQL

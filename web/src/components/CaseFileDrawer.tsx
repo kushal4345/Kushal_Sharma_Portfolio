@@ -381,6 +381,9 @@ export function CaseFileDrawer({
                     <div className="mt-1 text-xs font-medium">
                       {PORTFOLIO_CONTENT.openSource.ambassador}
                     </div>
+                    <p className="mt-1 text-xs leading-relaxed text-[var(--text-muted)]">
+                      {PORTFOLIO_CONTENT.openSource.ambassadorDetail}
+                    </p>
                   </div>
                 </div>
               )}

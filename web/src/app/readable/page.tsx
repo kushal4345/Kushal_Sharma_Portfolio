@@ -321,11 +321,14 @@ export default function ReadablePage() {
                     </p>
                   </div>
                 ))}
-                <div className="pt-1">
+                <div className="border border-[var(--border)] bg-[var(--bg)] p-3">
                   <span className="font-semibold text-[var(--amber)]">
                     Community:
                   </span>{" "}
-                  {openSource.ambassador}
+                  <span className="font-medium">{openSource.ambassador}</span>
+                  <p className="mt-1 text-[11px] leading-relaxed text-[var(--text-muted)]">
+                    {openSource.ambassadorDetail}
+                  </p>
                 </div>
               </div>
 

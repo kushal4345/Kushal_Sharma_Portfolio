@@ -88,6 +88,7 @@ export interface PortfolioContent {
       detail: string;
     }>;
     ambassador: string;
+    ambassadorDetail: string;
     prsFill?: string;
   };
   hackathons: Array<{
@@ -399,6 +400,8 @@ export const PORTFOLIO_CONTENT: PortfolioContent = {
       },
     ],
     ambassador: "Microsoft Learn Student Ambassador",
+    ambassadorDetail:
+      "Mentoring student developers, hosting technical sessions on cloud, AI agents, and backend engineering, and building campus developer communities.",
   },
 
   hackathons: [
