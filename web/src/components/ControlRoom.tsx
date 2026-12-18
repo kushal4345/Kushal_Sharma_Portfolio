@@ -179,10 +179,14 @@ export function ControlRoom() {
     if (initialSound) {
       setShowSoundHint(false);
     }
-    const unlockOnGesture = () => sound.unlock();
-    window.addEventListener("pointerdown", unlockOnGesture, { once: true });
-    window.addEventListener("keydown", unlockOnGesture, { once: true });
+    const unlockOnGesture = () => {
+      void sound.unlock();
+    };
+    window.addEventListener("touchstart", unlockOnGesture, { passive: true });
+    window.addEventListener("pointerdown", unlockOnGesture, { passive: true });
+    window.addEventListener("keydown", unlockOnGesture);
     return () => {
+      window.removeEventListener("touchstart", unlockOnGesture);
       window.removeEventListener("pointerdown", unlockOnGesture);
       window.removeEventListener("keydown", unlockOnGesture);
     };
@@ -331,7 +335,7 @@ export function ControlRoom() {
     setShowSoundHint(false);
     sound.setEnabled(next);
     if (next) {
-      sound.playBoot();
+      void sound.unlock().then(() => sound.playBoot());
     }
   };
 

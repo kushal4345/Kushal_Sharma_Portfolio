@@ -26,32 +26,57 @@ class SoundEngine {
     }
   }
 
-  private canPlay(requireGesture = true): AudioContext | null {
-    if (typeof window === "undefined" || !this.enabled || this.recruiterMode) return null;
-    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return null;
-
+  private ensureContext(): AudioContext | null {
+    if (typeof window === "undefined") return null;
     if (!this.ctx) {
-      if (!requireGesture) return null;
       const AudioCtx =
         window.AudioContext ||
         (window as unknown as { webkitAudioContext?: typeof AudioContext }).webkitAudioContext;
       if (!AudioCtx) return null;
       this.ctx = new AudioCtx();
       this.master = this.ctx.createGain();
-      this.master.gain.value = 0.22;
+      this.master.gain.value = 0.28;
       this.master.connect(this.ctx.destination);
-    }
-
-    if (this.ctx.state === "suspended") {
-      this.ctx.resume().catch(() => {});
     }
     return this.ctx;
   }
 
-  public unlock(): void {
-    if (this.enabled) {
-      this.canPlay(true);
+  private canPlay(requireGesture = true): AudioContext | null {
+    if (typeof window === "undefined" || !this.enabled || this.recruiterMode) return null;
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return null;
+
+    if (!this.ctx && !requireGesture) return null;
+    const ctx = this.ensureContext();
+    if (!ctx) return null;
+
+    if (ctx.state === "suspended") {
+      ctx.resume().catch(() => {});
     }
+    return ctx;
+  }
+
+  public unlock(): Promise<void> {
+    if (typeof window === "undefined" || !this.enabled || this.recruiterMode) {
+      return Promise.resolve();
+    }
+    const ctx = this.ensureContext();
+    if (!ctx) return Promise.resolve();
+
+    // Play a 1-sample silent buffer synchronously to unlock iOS Safari & Android Chrome audio
+    try {
+      const silent = ctx.createBuffer(1, 1, 22050);
+      const src = ctx.createBufferSource();
+      src.buffer = silent;
+      src.connect(ctx.destination);
+      src.start(0);
+    } catch {
+      // Ignore if already unlocked
+    }
+
+    if (ctx.state === "suspended") {
+      return ctx.resume().catch(() => {});
+    }
+    return Promise.resolve();
   }
 
   private getNoiseBuffer(ctx: AudioContext): AudioBuffer {

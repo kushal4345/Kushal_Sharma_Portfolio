@@ -38,10 +38,16 @@ export function ReadableSoundBar() {
       }
     };
 
+    const unlockOnGesture = () => {
+      void sound.unlock();
+    };
+
+    window.addEventListener("touchstart", unlockOnGesture, { passive: true });
     window.addEventListener("scroll", onScroll, { passive: true });
     document.addEventListener("click", onClick);
     document.addEventListener("mouseover", onMouseOver);
     return () => {
+      window.removeEventListener("touchstart", unlockOnGesture);
       window.removeEventListener("scroll", onScroll);
       document.removeEventListener("click", onClick);
       document.removeEventListener("mouseover", onMouseOver);
@@ -52,7 +58,9 @@ export function ReadableSoundBar() {
     const next = !enabled;
     setEnabled(next);
     sound.setEnabled(next);
-    if (next) sound.playBoot();
+    if (next) {
+      void sound.unlock().then(() => sound.playBoot());
+    }
   };
 
   return (
