@@ -6,8 +6,9 @@
 - **Engineering Focus:** Engineered for speed and reliability under 5,000+ student load. Built admin features so staff manage student information and operations from one interface, reducing manual work. Worked directly with stakeholders from requirements through deployment.
 
 # Open Source & Community
-- Contributor to Express.js and AsyncAPI.
-- Microsoft Learn Student Ambassador (MLSA).
+- **Express.js:** Contributed to Express.js documentation, improving clarity on routing, middleware behavior, and practical examples for backend developers.
+- **AsyncAPI:** Contributed to AsyncAPI specifications, tooling, and community documentation supporting asynchronous, message-driven architectures.
+- **Community Role:** Microsoft Learn Student Ambassador (MLSA).
 
 # Skills (Grouped by Layer)
 - **Languages:** Java, Python, JavaScript, SQL

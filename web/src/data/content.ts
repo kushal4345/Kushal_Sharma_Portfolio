@@ -82,6 +82,11 @@ export interface PortfolioContent {
   openSource: {
     summary: string;
     orgs: string[];
+    contributions: Array<{
+      org: string;
+      focus: string;
+      detail: string;
+    }>;
     ambassador: string;
     prsFill?: string;
   };
@@ -377,8 +382,22 @@ export const PORTFOLIO_CONTENT: PortfolioContent = {
 
   openSource: {
     summary:
-      "Active open-source contributor and community builder focused on backend JavaScript ecosystems and API tooling.",
+      "Active open-source contributor and community builder focused on backend JavaScript ecosystems and event-driven API tooling.",
     orgs: ["Express.js", "AsyncAPI"],
+    contributions: [
+      {
+        org: "Express.js",
+        focus: "Documentation & Developer Guides",
+        detail:
+          "Contributed to Express.js documentation, improving clarity on routing, middleware behavior, and practical examples for backend developers.",
+      },
+      {
+        org: "AsyncAPI",
+        focus: "Event-Driven API Specs & Tooling",
+        detail:
+          "Contributed to AsyncAPI specifications, tooling, and community documentation supporting asynchronous, message-driven architectures.",
+      },
+    ],
     ambassador: "Microsoft Learn Student Ambassador",
   },
 

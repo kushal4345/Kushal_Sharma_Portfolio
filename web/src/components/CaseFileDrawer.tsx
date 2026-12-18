@@ -354,31 +354,34 @@ export function CaseFileDrawer({
                   <p className="text-xs leading-relaxed text-[var(--text)]">
                     {PORTFOLIO_CONTENT.openSource.summary}
                   </p>
-                  <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
-                    <div className="border border-[var(--border)] bg-[var(--bg)] p-3">
-                      <div className="text-[10px] uppercase tracking-widest text-[var(--amber)]">
-                        ORGANIZATIONS
+                  <div className="space-y-2.5">
+                    {PORTFOLIO_CONTENT.openSource.contributions.map((c) => (
+                      <div
+                        key={c.org}
+                        className="border border-[var(--border-strong)] bg-[var(--bg)] p-3.5"
+                      >
+                        <div className="flex flex-wrap items-baseline justify-between gap-2">
+                          <span className="text-xs font-semibold text-[var(--text)]">
+                            › {c.org}
+                          </span>
+                          <span className="text-[10px] uppercase tracking-widest text-[var(--amber)]">
+                            {c.focus}
+                          </span>
+                        </div>
+                        <p className="mt-1.5 text-xs leading-relaxed text-[var(--text-muted)]">
+                          {c.detail}
+                        </p>
                       </div>
-                      <ul className="mt-2 space-y-1 text-xs">
-                        {PORTFOLIO_CONTENT.openSource.orgs.map((org) => (
-                          <li key={org}>› {org}</li>
-                        ))}
-                      </ul>
+                    ))}
+                  </div>
+                  <div className="border border-[var(--border)] bg-[var(--bg)] p-3">
+                    <div className="text-[10px] uppercase tracking-widest text-[var(--amber)]">
+                      COMMUNITY ROLE
                     </div>
-                    <div className="border border-[var(--border)] bg-[var(--bg)] p-3">
-                      <div className="text-[10px] uppercase tracking-widest text-[var(--amber)]">
-                        COMMUNITY ROLE
-                      </div>
-                      <div className="mt-2 text-xs font-medium">
-                        {PORTFOLIO_CONTENT.openSource.ambassador}
-                      </div>
+                    <div className="mt-1 text-xs font-medium">
+                      {PORTFOLIO_CONTENT.openSource.ambassador}
                     </div>
                   </div>
-                  {PORTFOLIO_CONTENT.openSource.prsFill && (
-                    <div className="border border-[var(--border)] bg-[var(--bg)] p-3 text-xs text-[var(--amber)]">
-                      {PORTFOLIO_CONTENT.openSource.prsFill}
-                    </div>
-                  )}
                 </div>
               )}
 

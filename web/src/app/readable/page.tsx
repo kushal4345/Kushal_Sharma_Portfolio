@@ -302,14 +302,26 @@ export default function ReadablePage() {
             </h2>
             <div className="flex-1 space-y-4 border border-[var(--border)] bg-[var(--surface)] p-4 text-xs">
               <p className="leading-relaxed">{openSource.summary}</p>
-              <div className="space-y-1.5">
-                <div>
-                  <span className="font-semibold text-[var(--amber)]">
-                    Contributors:
-                  </span>{" "}
-                  {openSource.orgs.join(", ")}
-                </div>
-                <div>
+              <div className="space-y-2.5">
+                {openSource.contributions.map((c) => (
+                  <div
+                    key={c.org}
+                    className="border border-[var(--border)] bg-[var(--bg)] p-3"
+                  >
+                    <div className="flex flex-wrap items-baseline justify-between gap-2">
+                      <span className="font-semibold text-[var(--amber)]">
+                        {c.org}
+                      </span>
+                      <span className="text-[10px] uppercase tracking-widest text-[var(--text-muted)]">
+                        {c.focus}
+                      </span>
+                    </div>
+                    <p className="mt-1 text-[11px] leading-relaxed text-[var(--text-muted)]">
+                      {c.detail}
+                    </p>
+                  </div>
+                ))}
+                <div className="pt-1">
                   <span className="font-semibold text-[var(--amber)]">
                     Community:
                   </span>{" "}
