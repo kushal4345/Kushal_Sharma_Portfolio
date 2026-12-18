@@ -248,13 +248,13 @@ export function AskKushalDrawer({
             <div className="flex items-start justify-between border-b border-[var(--border)] bg-[var(--bg)] px-5 py-4">
               <div>
                 <div className="text-[10px] uppercase tracking-widest text-[var(--amber)]">
-                  RAG_QUERY // GROUNDED KB ONLY
+                  ASK_KUSHAL // PORTFOLIO ASSISTANT
                 </div>
                 <h2 className="mt-0.5 font-human text-2xl italic">
                   Ask Kushal
                 </h2>
                 <p className="mt-0.5 text-[11px] text-[var(--text-muted)]">
-                  Answers strictly from project write-ups &amp; facts. Refuses to invent.
+                  Ask about projects, architecture decisions, internship work, or availability.
                 </p>
               </div>
               <button
