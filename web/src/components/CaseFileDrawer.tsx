@@ -5,6 +5,7 @@ import { motion, AnimatePresence } from "framer-motion";
 import { NodeId, PORTFOLIO_CONTENT, ProjectCaseFile } from "@/data/content";
 import { ArchitectureDiagram } from "./ArchitectureDiagram";
 import { SkillsDependencyGraph } from "./SkillsDependencyGraph";
+import { ProjectGallery } from "./ProjectGallery";
 import { sound } from "@/lib/sound";
 
 interface CaseFileDrawerProps {
@@ -31,6 +32,20 @@ function ProjectBody({ caseFile }: { caseFile: ProjectCaseFile }) {
           </span>
         ))}
       </div>
+
+      {/* Product Interface Gallery */}
+      {caseFile.screenshots && caseFile.screenshots.length > 0 && (
+        <section>
+          <h3 className="mb-1.5 text-[10px] font-semibold uppercase tracking-widest text-[var(--amber)]">
+            00 // INTERFACE ({caseFile.screenshots.length} CAPTURES)
+          </h3>
+          <ProjectGallery
+            projectTitle={caseFile.title}
+            screenshots={caseFile.screenshots}
+            compact
+          />
+        </section>
+      )}
 
       {/* 1. Problem */}
       <section>

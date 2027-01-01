@@ -34,12 +34,19 @@ export interface ProfileData {
   }>;
 }
 
+export interface ProjectScreenshot {
+  src: string;
+  label: string;
+  caption: string;
+}
+
 export interface ProjectCaseFile {
   id: "nerv" | "autops" | "docpilot" | "paramount";
   title: string;
   subtitle: string;
   period?: string;
   stack: string[];
+  screenshots?: ProjectScreenshot[];
   problem: string;
   architectureSummary: string;
   architectureNodes: Array<{ id: string; label: string; role: string }>;
@@ -277,6 +284,20 @@ export const PORTFOLIO_CONTENT: PortfolioContent = {
       title: "NERV — AI Mock Interview Platform",
       subtitle: "Multi-agent voice interview system for live college placement screening",
       stack: ["Next.js", "FastAPI", "PostgreSQL", "Redis", "LangGraph"],
+      screenshots: [
+        {
+          src: "/projects/nerv/n1.png",
+          label: "Landing",
+          caption:
+            "NERV hero landing page — AI-powered mock interview sessions built for live placement screening.",
+        },
+        {
+          src: "/projects/nerv/n2.png",
+          label: "Training Room",
+          caption:
+            "Interactive voice tutor workspace with live avatar state, resume knowledge map, focus areas, quick prompts, and scored quizzes.",
+        },
+      ],
       problem:
         "College placement screening needed to evaluate 100+ students concurrently with adaptive follow-up questions instead of static forms, while keeping voice interview sessions responsive and storing results reliably.",
       architectureSummary:
@@ -305,6 +326,38 @@ export const PORTFOLIO_CONTENT: PortfolioContent = {
       title: "Autops — Autonomous AI DevOps Agent",
       subtitle: "Sandboxed CI/CD failure diagnosis and automated branch-level repair",
       stack: ["Node.js", "Express.js", "Redis", "BullMQ", "Docker", "LangGraph"],
+      screenshots: [
+        {
+          src: "/projects/autops/p1.png",
+          label: "Landing",
+          caption:
+            "Autonomous DevOps agent entry point taking GitHub repositories from CI failure to a verified pull request.",
+        },
+        {
+          src: "/projects/autops/p2.png",
+          label: "Workbench",
+          caption:
+            "Connected Repositories dashboard with branch switching and one-click CI diagnostic analysis.",
+        },
+        {
+          src: "/projects/autops/p3.png",
+          label: "OSS Studio",
+          caption:
+            "Open Source Studio targeting upstream issues (e.g. makeplane/plane) for automated branch, PR, and comment workflows.",
+        },
+        {
+          src: "/projects/autops/p4.png",
+          label: "Pipeline",
+          caption:
+            "Live stage tracker: QUEUED → CLONING → SETUP → BASELINE → SOLVING → PR & COMMENT → CI WATCH → DONE.",
+        },
+        {
+          src: "/projects/autops/c5.png",
+          label: "Sandbox Logs",
+          caption:
+            "Real-time Docker sandbox execution stream running monorepo lint, typecheck, and solver checks on issue #10982.",
+        },
+      ],
       problem:
         "Diagnosing failing CI/CD runs across repositories is repetitive and slow, but letting an LLM edit code and run tests directly on a host machine is unsafe and blocks concurrent jobs.",
       architectureSummary:
@@ -333,6 +386,32 @@ export const PORTFOLIO_CONTENT: PortfolioContent = {
       title: "DocPilot AI — PDF Learning Assistant",
       subtitle: "Multi-PDF semantic search and citation-grounded Q&A",
       stack: ["Python", "LangChain", "LangGraph", "FAISS", "React.js", "FastAPI"],
+      screenshots: [
+        {
+          src: "/projects/docpilot/c1.png",
+          label: "Workspace",
+          caption:
+            "DocChat.ai workspace landing and login with verified inline citations, summaries, and isolated sessions.",
+        },
+        {
+          src: "/projects/docpilot/c2.png",
+          label: "Chat UI",
+          caption:
+            "Multi-document Q&A interface with clickable source citations, voice input, image paste, web toggle, and MCP support.",
+        },
+        {
+          src: "/projects/docpilot/c3.png",
+          label: "MCP Hub",
+          caption:
+            "Universal MCP Server Hub connecting GitHub repositories with tools for repo overview, file listing, reading, and code search.",
+        },
+        {
+          src: "/projects/docpilot/c4.png",
+          label: "Summaries",
+          caption:
+            "Structured summary generator supporting Executive Brief, Detailed Walkthrough, and Topic Summary modes with length controls.",
+        },
+      ],
       problem:
         "Students and engineers querying dense multi-PDF material with plain LLMs get ungrounded summaries and hallucinations without knowing which document or page backed the claim.",
       architectureSummary:

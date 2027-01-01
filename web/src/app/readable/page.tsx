@@ -3,6 +3,7 @@ import Link from "next/link";
 import { PORTFOLIO_CONTENT, ProjectCaseFile } from "@/data/content";
 import { ThemeToggleButton } from "@/components/ThemeToggleButton";
 import { ReadableSoundBar } from "@/components/ReadableSoundBar";
+import { ProjectGallery } from "@/components/ProjectGallery";
 
 export const metadata: Metadata = {
   title: "Kushal Sharma — Readable Brief | Backend & AI Engineer",
@@ -36,6 +37,18 @@ function CaseFileSection({ project }: { project: ProjectCaseFile }) {
       </div>
 
       <div className="mt-4 space-y-4">
+        {project.screenshots && project.screenshots.length > 0 && (
+          <div className="pb-1">
+            <h4 className="mb-2 text-[10px] font-semibold uppercase tracking-widest text-[var(--amber)]">
+              Interface Captures ({project.screenshots.length})
+            </h4>
+            <ProjectGallery
+              projectTitle={project.title}
+              screenshots={project.screenshots}
+            />
+          </div>
+        )}
+
         <div className="grid grid-cols-1 gap-4 md:grid-cols-2">
           <div>
             <h4 className="text-[10px] font-semibold uppercase tracking-widest text-[var(--amber)]">
