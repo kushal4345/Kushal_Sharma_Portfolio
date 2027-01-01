@@ -260,13 +260,14 @@ export default function ReadablePage() {
         </section>
 
         {/* Experience */}
-        <section aria-labelledby="exp-heading" className="space-y-3">
+        <section aria-labelledby="exp-heading" className="space-y-4">
           <h2
             id="exp-heading"
             className="text-[11px] font-semibold uppercase tracking-widest text-[var(--amber)]"
           >
             02 // EXPERIENCE
           </h2>
+          <CaseFileSection project={caseFiles.intelgrader} />
           <CaseFileSection project={caseFiles.paramount} />
         </section>
 

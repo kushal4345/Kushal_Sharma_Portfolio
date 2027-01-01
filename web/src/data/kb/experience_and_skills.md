@@ -1,3 +1,13 @@
+# Experience: IntelGrader
+
+- **Role:** Software Development Engineer Intern
+- **Period:** Nov 16, 2026 – Jan 16, 2027
+- **Key Contributions:**
+  - Contributed to a remedial paper feature that identifies each student's mistakes and weak topics and generates a targeted practice paper for them.
+  - Proposed product and feature ideas to the team, including ideas for improving the remedial workflow.
+  - Debugged and fixed application issues as part of day-to-day development.
+  - Demonstrated features to clients and gathered their feedback to guide improvements.
+
 # Experience: Paramount Merchant Navy Pvt. Ltd.
 
 - **Role:** Full Stack Developer Intern

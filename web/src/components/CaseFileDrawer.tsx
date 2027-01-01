@@ -205,23 +205,29 @@ export function CaseFileDrawer({
                   CASE FILE // {nodeMeta.code} · {nodeMeta.metricBadge}
                 </div>
                 <h2 className="mt-1 font-human text-2xl italic text-[var(--text)] sm:text-3xl">
-                  {nodeId === "nerv" ||
-                  nodeId === "autops" ||
-                  nodeId === "docpilot" ||
-                  nodeId === "paramount"
+                  {nodeId === "paramount"
+                    ? "Experience"
+                    : nodeId === "nerv" ||
+                      nodeId === "autops" ||
+                      nodeId === "docpilot"
                     ? PORTFOLIO_CONTENT.caseFiles[nodeId].title
                     : nodeMeta.label}
                 </h2>
-                {(nodeId === "nerv" ||
-                  nodeId === "autops" ||
-                  nodeId === "docpilot" ||
-                  nodeId === "paramount") && (
+                {nodeId === "paramount" ? (
                   <p className="mt-0.5 text-xs text-[var(--text-muted)]">
-                    {PORTFOLIO_CONTENT.caseFiles[nodeId].subtitle}
-                    {PORTFOLIO_CONTENT.caseFiles[nodeId].period
-                      ? ` · ${PORTFOLIO_CONTENT.caseFiles[nodeId].period}`
-                      : ""}
+                    Software engineering internships · IntelGrader &amp; Paramount Merchant Navy
                   </p>
+                ) : (
+                  (nodeId === "nerv" ||
+                    nodeId === "autops" ||
+                    nodeId === "docpilot") && (
+                    <p className="mt-0.5 text-xs text-[var(--text-muted)]">
+                      {PORTFOLIO_CONTENT.caseFiles[nodeId].subtitle}
+                      {PORTFOLIO_CONTENT.caseFiles[nodeId].period
+                        ? ` · ${PORTFOLIO_CONTENT.caseFiles[nodeId].period}`
+                        : ""}
+                    </p>
+                  )
                 )}
               </div>
 
@@ -248,9 +254,42 @@ export function CaseFileDrawer({
             >
               {(nodeId === "nerv" ||
                 nodeId === "autops" ||
-                nodeId === "docpilot" ||
-                nodeId === "paramount") && (
+                nodeId === "docpilot") && (
                 <ProjectBody caseFile={PORTFOLIO_CONTENT.caseFiles[nodeId]} />
+              )}
+
+              {nodeId === "paramount" && (
+                <div className="space-y-8">
+                  <div className="space-y-3">
+                    <div className="border-b border-[var(--border)] pb-2">
+                      <div className="text-[10px] uppercase tracking-widest text-[var(--amber)]">
+                        {PORTFOLIO_CONTENT.caseFiles.intelgrader.period}
+                      </div>
+                      <h3 className="font-human text-2xl italic text-[var(--text)]">
+                        {PORTFOLIO_CONTENT.caseFiles.intelgrader.title}
+                      </h3>
+                      <p className="text-xs text-[var(--text-muted)]">
+                        {PORTFOLIO_CONTENT.caseFiles.intelgrader.subtitle}
+                      </p>
+                    </div>
+                    <ProjectBody caseFile={PORTFOLIO_CONTENT.caseFiles.intelgrader} />
+                  </div>
+
+                  <div className="space-y-3 border-t-2 border-[var(--border-strong)] pt-6">
+                    <div className="border-b border-[var(--border)] pb-2">
+                      <div className="text-[10px] uppercase tracking-widest text-[var(--amber)]">
+                        {PORTFOLIO_CONTENT.caseFiles.paramount.period}
+                      </div>
+                      <h3 className="font-human text-2xl italic text-[var(--text)]">
+                        {PORTFOLIO_CONTENT.caseFiles.paramount.title}
+                      </h3>
+                      <p className="text-xs text-[var(--text-muted)]">
+                        {PORTFOLIO_CONTENT.caseFiles.paramount.subtitle}
+                      </p>
+                    </div>
+                    <ProjectBody caseFile={PORTFOLIO_CONTENT.caseFiles.paramount} />
+                  </div>
+                </div>
               )}
 
               {nodeId === "identity" && (

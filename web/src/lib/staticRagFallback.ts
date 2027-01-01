@@ -44,6 +44,12 @@ const STATIC_DOCS: KBDoc[] = [
   },
   {
     source: "experience_and_skills.md",
+    section: "IntelGrader — SDE Intern",
+    keywords: ["intelgrader", "remedial", "paper", "weak", "topics", "mistakes", "sde", "intern", "internship", "client", "demo", "demos", "experience", "debug", "debugging"],
+    text: `Software Development Engineer Intern at IntelGrader (${PORTFOLIO_CONTENT.caseFiles.intelgrader.period}). ${PORTFOLIO_CONTENT.caseFiles.intelgrader.architectureSummary} Hard decision: ${PORTFOLIO_CONTENT.caseFiles.intelgrader.hardDecision} Result: ${PORTFOLIO_CONTENT.caseFiles.intelgrader.result}`,
+  },
+  {
+    source: "experience_and_skills.md",
     section: "Paramount Merchant Navy Pvt. Ltd.",
     keywords: ["paramount", "merchant", "navy", "intern", "internship", "5000", "5,000", "students", "portal", "experience"],
     text: `Full Stack Developer Intern at Paramount Merchant Navy Pvt. Ltd. (${PORTFOLIO_CONTENT.caseFiles.paramount.period}). ${PORTFOLIO_CONTENT.caseFiles.paramount.architectureSummary} Hard decision: ${PORTFOLIO_CONTENT.caseFiles.paramount.hardDecision} Result: ${PORTFOLIO_CONTENT.caseFiles.paramount.result}`,

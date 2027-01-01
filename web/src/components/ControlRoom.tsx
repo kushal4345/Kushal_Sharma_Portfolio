@@ -81,7 +81,7 @@ const RUN_TIMELINE: TimelineEvent[] = [
     delay: 2140,
     step: 6,
     resolveNode: "paramount",
-    log: "[00:08] portal_sync → ok 129ms (5,000+ student records)",
+    log: "[00:08] exp_sync → ok 129ms (IntelGrader · Paramount)",
     soundCue: "hop",
     hopIndex: 6,
   },

@@ -41,7 +41,7 @@ export interface ProjectScreenshot {
 }
 
 export interface ProjectCaseFile {
-  id: "nerv" | "autops" | "docpilot" | "paramount";
+  id: "nerv" | "autops" | "docpilot" | "paramount" | "intelgrader";
   title: string;
   subtitle: string;
   period?: string;
@@ -220,11 +220,11 @@ export const PORTFOLIO_CONTENT: PortfolioContent = {
     {
       id: "paramount",
       code: "PRD.01",
-      label: "Paramount",
+      label: "Experience",
       kind: "experience",
       size: "md",
-      metricBadge: "5,000+ students",
-      logLine: "[00:08] portal_sync → ok 129ms (5,000+ student records)",
+      metricBadge: "2 internships",
+      logLine: "[00:08] exp_sync → ok 129ms (IntelGrader · Paramount)",
       latencyMs: 129,
       position: { x: 55, y: 50 },
     },
@@ -466,6 +466,31 @@ export const PORTFOLIO_CONTENT: PortfolioContent = {
         "Containerized and deployed to AWS EC2 with Docker Compose, Nginx reverse proxy (SSE streaming), and automated Caddy HTTPS—backed by 49 automated unit and end-to-end pytest tests.",
       liveUrl: "https://3.110.194.252.sslip.io",
       repoUrl: "https://github.com/kushal4345/DocChat_Ai",
+    },
+
+    intelgrader: {
+      id: "intelgrader",
+      title: "IntelGrader",
+      subtitle: "Software Development Engineer Intern — Remedial Paper & Product Engineering",
+      period: "Nov 16, 2026 – Jan 16, 2027",
+      stack: ["SDE Intern", "Remedial Paper Workflow", "Debugging", "Client Demos"],
+      problem:
+        "Students needed targeted practice tied to their actual mistakes and weak topics rather than generic one-size-fits-all revision papers.",
+      architectureSummary:
+        "Contributed to the remedial paper feature that analyzes each student's mistakes and weak topics to generate a targeted practice paper, while collaborating on product iterations and debugging day-to-day issues.",
+      architectureNodes: [
+        { id: "diag", label: "Mistake Analysis", role: "Weak topic detection" },
+        { id: "gen", label: "Remedial Paper", role: "Targeted practice set" },
+        { id: "demo", label: "Client Feedback", role: "Demos & iteration" },
+      ],
+      architectureEdges: [
+        { from: "diag", to: "gen", label: "Weak Topics" },
+        { from: "gen", to: "demo", label: "Review & Tune" },
+      ],
+      hardDecision:
+        "Proposed product and feature ideas to improve the remedial workflow while balancing hands-on debugging of application issues and direct client feedback gathered during feature demos.",
+      result:
+        "Shipped contributions to the remedial paper feature, resolved day-to-day application bugs, and demonstrated features directly to clients to guide improvements.",
     },
 
     paramount: {
