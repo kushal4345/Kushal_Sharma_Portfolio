@@ -32,14 +32,14 @@ const STATIC_DOCS: KBDoc[] = [
   },
   {
     source: "autops.md",
-    section: "Autops — Autonomous AI DevOps Agent",
-    keywords: ["autops", "sandbox", "docker", "bullmq", "ci", "cd", "devops", "agent", "branch", "fix", "fixes", "github"],
+    section: "AutoOps AI — Autonomous DevOps, Issue-to-PR & CI Self-Healing Agent",
+    keywords: ["autops", "autoops", "sandbox", "e2b", "docker", "bullmq", "ci", "cd", "devops", "agent", "branch", "fix", "fixes", "github", "hitl", "mcp", "jest", "prisma", "git_askpass", "self-healing"],
     text: `${PORTFOLIO_CONTENT.caseFiles.autops.problem} Architecture: ${PORTFOLIO_CONTENT.caseFiles.autops.architectureSummary} Hard decision: ${PORTFOLIO_CONTENT.caseFiles.autops.hardDecision} Result: ${PORTFOLIO_CONTENT.caseFiles.autops.result}`,
   },
   {
     source: "docpilot.md",
-    section: "DocPilot AI — PDF Learning Assistant",
-    keywords: ["docpilot", "pdf", "faiss", "langchain", "rag", "document", "hallucination", "citation", "citations"],
+    section: "DocChat AI — Production Agentic RAG & Universal MCP Platform",
+    keywords: ["docpilot", "docchat", "pdf", "docx", "qdrant", "bm25", "rrf", "flashrank", "crag", "self-rag", "rag", "mcp", "sarvam", "voice", "stt", "tts", "upstash", "neon", "caddy", "nginx", "ec2", "pytest", "document", "hallucination", "citation", "citations"],
     text: `${PORTFOLIO_CONTENT.caseFiles.docpilot.problem} Architecture: ${PORTFOLIO_CONTENT.caseFiles.docpilot.architectureSummary} Hard decision: ${PORTFOLIO_CONTENT.caseFiles.docpilot.hardDecision} Result: ${PORTFOLIO_CONTENT.caseFiles.docpilot.result}`,
   },
   {
